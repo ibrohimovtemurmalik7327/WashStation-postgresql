@@ -1,4 +1,4 @@
-//Enums
+// Enums
 export enum PaymentStatus {
     PENDING   = 'pending',
     PAID      = 'paid',
@@ -6,7 +6,7 @@ export enum PaymentStatus {
     CANCELLED = 'cancelled',
 }
 
-//Entity
+// Entity
 export interface IPayment {
     id:                number;
     user_id:           number;
@@ -19,11 +19,19 @@ export interface IPayment {
     click_trans_id:    string | null;
     merchant_trans_id: string;
     status:            PaymentStatus;
-    created_at:        Date;
-    updated_at:        Date;
+    created_at:        string;
+    updated_at:        string;
 }
 
-//DTO
+export interface IPaymentMachine {
+    id:          number;
+    payment_id:  number;
+    machine_id:  number;
+    capacity_kg: number;
+    created_at:  string;
+}
+
+// DTO — Request body
 export interface ICreatePaymentDto {
     branch_id:  number;
     date:       string;
@@ -31,7 +39,7 @@ export interface ICreatePaymentDto {
     total_kg:   number;
 }
 
-//Input
+// Input — Model layer
 export interface ICreatePaymentInput {
     user_id:           number;
     branch_id:         number;
@@ -42,11 +50,13 @@ export interface ICreatePaymentInput {
     merchant_trans_id: string;
 }
 
-// ========================
-// CLICK SHOP API — Request body lar
-// ========================
+export interface ICreatePaymentMachineInput {
+    payment_id:  number;
+    machine_id:  number;
+    capacity_kg: number;
+}
 
-// Click → bizga (action=0)
+// Click Shop API — Request body lar
 export interface IClickPrepareDto {
     click_trans_id:    number;
     service_id:        number;
@@ -60,25 +70,21 @@ export interface IClickPrepareDto {
     sign_string:       string;
 }
 
-// Click → bizga (action=1)
 export interface IClickCompleteDto {
-    click_trans_id:         number;
-    service_id:             number;
-    click_paydoc_id:        number;
-    merchant_trans_id:      string;
-    merchant_prepare_id:    number;
-    amount:                 number;
-    action:                 1;
-    error:                  number;
-    error_note:             string;
-    sign_time:              string;
-    sign_string:            string;
+    click_trans_id:      number;
+    service_id:          number;
+    click_paydoc_id:     number;
+    merchant_trans_id:   string;
+    merchant_prepare_id: number;
+    amount:              number;
+    action:              1;
+    error:               number;
+    error_note:          string;
+    sign_time:           string;
+    sign_string:         string;
 }
 
-// ========================
-// CLICK SHOP API — Response lar
-// ========================
-
+// Click Shop API — Response lar
 export interface IClickPrepareResponse {
     click_trans_id:      number;
     merchant_trans_id:   string;
@@ -88,17 +94,14 @@ export interface IClickPrepareResponse {
 }
 
 export interface IClickCompleteResponse {
-    click_trans_id:    number;
-    merchant_trans_id: string;
+    click_trans_id:      number;
+    merchant_trans_id:   string;
     merchant_confirm_id: number;
-    error:             number;
-    error_note:        string;
+    error:               number;
+    error_note:          string;
 }
 
-// ========================
-// SERVICE RETURN TYPES
-// ========================
-
+// Service return types
 export interface IPaymentCreateResult {
     payment_id:        number;
     amount:            number;

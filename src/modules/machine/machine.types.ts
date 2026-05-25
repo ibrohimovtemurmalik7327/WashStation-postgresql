@@ -6,7 +6,8 @@ export enum MachineStatus {
 
 export enum MachineAvailability {
     IDLE = 'idle',
-    IN_USE = 'in_use'
+    IN_USE = 'in_use',
+    RESERVED = 'reserved'
 }
 
 //Entity

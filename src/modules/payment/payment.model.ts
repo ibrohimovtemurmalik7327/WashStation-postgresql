@@ -2,12 +2,15 @@ import { Knex } from "knex";
 import db from "../../db/connection";
 import config from "../../config/config";
 import { 
-    ICreatePaymentInput, 
-    IPayment, 
+    ICreatePaymentInput,
+    ICreatePaymentMachineInput,
+    IPayment,
+    IPaymentMachine,
     PaymentStatus 
 } from "./payment.types";
 
-const TB_PAYMENTS = config.tables.TB_PAYMENTS;
+const TB_PAYMENTS         = config.tables.TB_PAYMENTS;
+const TB_PAYMENT_MACHINES = config.tables.TB_PAYMENT_MACHINES;
 
 class PaymentModel {
 
@@ -19,6 +22,12 @@ class PaymentModel {
         .returning('*');
 
         return payment;
+    };
+
+    createPaymentMachines = async (data: ICreatePaymentMachineInput[], trx?: Knex.Transaction): Promise<void> => {
+        const query = trx || db;
+
+        await query(TB_PAYMENT_MACHINES).insert(data);
     };
 
     getPaymentById = async (id: number, trx?: Knex.Transaction): Promise<IPayment | null> => {
@@ -39,6 +48,13 @@ class PaymentModel {
         .first();
 
         return payment ?? null;
+    };
+
+    getPaymentMachines = async (payment_id: number, trx?: Knex.Transaction): Promise<IPaymentMachine[]> => {
+        const query = trx || db;
+
+        return query(TB_PAYMENT_MACHINES)
+        .where({ payment_id });
     };
 
     getPaymentsByUser = async (user_id: number, trx?: Knex.Transaction): Promise<IPayment[]> => {

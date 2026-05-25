@@ -58,7 +58,8 @@ const config = {
     TB_MACHINES:         'tb_machines',
     TB_BOOKINGS:         'tb_bookings',
     TB_BOOKING_MACHINES: 'tb_booking_machines',
-    TB_PAYMENTS:         'tb_payments'
+    TB_PAYMENTS:         'tb_payments',
+    TB_PAYMENT_MACHINES: 'tb_payment_machines'
   },
 
   click: {
